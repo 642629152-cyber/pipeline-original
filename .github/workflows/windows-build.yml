@@ -1,0 +1,54 @@
+name: Build Pipeline for Windows
+
+on:
+  push:
+    branches: [zh-hans]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          architecture: x64
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt pyinstaller==6.22.3
+      - name: Build desktop app and connector
+        run: python -m PyInstaller pipeline.spec --noconfirm
+      - name: Add license and user guides
+        run: |
+          Copy-Item LICENSE.txt, Pipeline-Reset-Password.bat -Destination dist/Pipeline
+          Get-ChildItem docs/HOW-TO-OPEN-PIPELINE.*, docs/Pipeline-Setup-Guide.*, docs/THIRD_PARTY_NOTICES.* |
+            Copy-Item -Destination dist/Pipeline
+      - name: Verify Windows executables and Simplified Chinese catalog
+        run: |
+          foreach ($exe in 'Pipeline.exe', 'Pipeline-mcp.exe') {
+            if (!(Test-Path "dist/Pipeline/$exe")) { throw "$exe is missing" }
+          }
+          python -c "import gettext; t = gettext.translation('django', 'dist/Pipeline/_internal/locale', ['zh_Hans']); assert all(t.gettext(s) != s for s in ('My Contacts', 'search profiles', 'No results found'))"
+          if ($LASTEXITCODE -ne 0) { throw 'Simplified Chinese catalog verification failed' }
+
+          # Run the desktop executable's existing database setup mode against isolated data.
+          $env:PIPELINE_DATA_DIR = Join-Path $env:RUNNER_TEMP 'pipeline-smoke-data'
+          $process = Start-Process 'dist/Pipeline/Pipeline.exe' -ArgumentList '--reset-password' -PassThru
+          if (!$process.WaitForExit(90000)) {
+            Stop-Process -Id $process.Id -Force
+            throw 'Pipeline.exe startup timed out'
+          }
+          if ($process.ExitCode -ne 0 -or !(Test-Path "$env:PIPELINE_DATA_DIR/first_login.txt")) {
+            throw 'Pipeline.exe failed to initialize the test database'
+          }
+      - name: Upload portable Windows package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pipeline-Windows-x64-zh-Hans
+          path: dist/Pipeline/
+          if-no-files-found: error
