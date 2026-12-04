@@ -36,15 +36,31 @@ jobs:
           python -c "import gettext; t = gettext.translation('django', 'dist/Pipeline/_internal/locale', ['zh_Hans']); assert all(t.gettext(s) != s for s in ('My Contacts', 'search profiles', 'No results found'))"
           if ($LASTEXITCODE -ne 0) { throw 'Simplified Chinese catalog verification failed' }
 
-          # Run the desktop executable's existing database setup mode against isolated data.
           $env:PIPELINE_DATA_DIR = Join-Path $env:RUNNER_TEMP 'pipeline-smoke-data'
-          $process = Start-Process 'dist/Pipeline/Pipeline.exe' -ArgumentList '--reset-password' -PassThru
-          if (!$process.WaitForExit(90000)) {
-            Stop-Process -Id $process.Id -Force
-            throw 'Pipeline.exe startup timed out'
-          }
-          if ($process.ExitCode -ne 0 -or !(Test-Path "$env:PIPELINE_DATA_DIR/first_login.txt")) {
-            throw 'Pipeline.exe failed to initialize the test database'
+          $process = Start-Process 'dist/Pipeline/Pipeline.exe' -PassThru
+          try {
+            $deadline = (Get-Date).AddSeconds(90)
+            do {
+              if ($process.HasExited) {
+                throw "Pipeline.exe exited during startup with code $($process.ExitCode)"
+              }
+              $listener = Get-NetTCPConnection -OwningProcess $process.Id -LocalAddress 127.0.0.1 -State Listen -ErrorAction SilentlyContinue |
+                Select-Object -First 1
+              if ($listener) { break }
+              Start-Sleep -Seconds 2
+            } while ((Get-Date) -lt $deadline)
+            if (!$listener) { throw 'Pipeline.exe did not start its local server' }
+
+            $url = "http://127.0.0.1:$($listener.LocalPort)/accounts/login/"
+            $page = Invoke-WebRequest $url -Headers @{ 'Accept-Language' = 'zh-CN' } -TimeoutSec 15
+            if ($page.Headers['Content-Language'] -ne 'zh-hans' -or $page.Content -notmatch '登录 - Pipeline') {
+              throw 'Packaged app did not render the Simplified Chinese login page'
+            }
+            if (!(Test-Path "$env:PIPELINE_DATA_DIR/first_login.txt")) {
+              throw 'Packaged app did not initialize the first login'
+            }
+          } finally {
+            if (!$process.HasExited) { Stop-Process -Id $process.Id -Force }
           }
       - name: Upload portable Windows package
         uses: actions/upload-artifact@v4
