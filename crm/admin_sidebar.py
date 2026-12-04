@@ -8,6 +8,7 @@ installed (the desktop app).
 """
 from django.contrib import admin
 from django.urls import NoReverseMatch, reverse
+from django.utils.translation import gettext as _
 
 
 def install():
@@ -24,13 +25,13 @@ def install():
                 url = reverse("admin_connect_claude")
                 app_list.append(
                     {
-                        "name": "MCP CONNECTOR",
+                        "name": _("MCP CONNECTOR"),
                         "app_label": "mcp_connector",
                         "app_url": url,
                         "has_module_perms": True,
                         "models": [
                             {
-                                "name": "Connect to Claude",
+                                "name": _("Connect to Claude"),
                                 "object_name": "ConnectClaude",
                                 "perms": {"add": False, "change": False, "delete": False, "view": True},
                                 "admin_url": url,
