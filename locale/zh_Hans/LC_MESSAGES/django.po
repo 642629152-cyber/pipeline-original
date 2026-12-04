@@ -1,0 +1,1002 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_Hans\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "% reply rate"
+msgstr "% 回复率"
+
+#, python-format
+msgid "%(count)s quote"
+msgid_plural "%(count)s quotes"
+msgstr[0] "%(count)s 条引用"
+
+msgid "(no headline)"
+msgstr "（无标题）"
+
+msgid "(overdue)"
+msgstr "（已逾期）"
+
+#, python-format
+msgid "(stage %(stage)s)"
+msgstr "（第 %(stage)s 阶段）"
+
+msgid "1. Connector details"
+msgstr "1. 连接器信息"
+
+msgid "2. Add it in Claude"
+msgstr "2. 在 Claude 中添加"
+
+msgid "Add Contact"
+msgstr "添加联系人"
+
+msgid "Add New Contact"
+msgstr "添加新联系人"
+
+msgid "Add Purchase"
+msgstr "添加购买记录"
+
+msgid "Add Purchase -"
+msgstr "添加购买记录 -"
+
+msgid "Add Purchase for"
+msgstr "为以下联系人添加购买记录："
+
+msgid "Add one in admin"
+msgstr "前往后台添加"
+
+msgid "Admin"
+msgstr "管理后台"
+
+msgid "All contacts →"
+msgstr "所有联系人 →"
+
+msgid "All platforms"
+msgstr "所有平台"
+
+msgid "All stages done"
+msgstr "已完成所有阶段"
+
+msgid "All statuses"
+msgstr "所有状态"
+
+msgid "Amount"
+msgstr "金额"
+
+msgid "Amount (£)"
+msgstr "金额（£）"
+
+msgid "Attach a screenshot of a comment or DM"
+msgstr "附上评论或私信的截图"
+
+msgid ""
+"Authentication: Sign in now. OAuth client: Use your own OAuth client, then "
+"type in the Client ID and Client Secret."
+msgstr "身份验证选择「立即登录」，OAuth 客户端选择「使用你自己的 OAuth 客户端」，然后填入客户端 ID 和密钥。"
+
+msgid "Back to contact"
+msgstr "返回联系人详情"
+
+msgid "Back to contacts"
+msgstr "返回联系人列表"
+
+msgid "Back to research"
+msgstr "返回调研"
+
+msgid "Business"
+msgstr "业务"
+
+msgid "Buy Me A Tea"
+msgstr "请作者喝杯茶"
+
+msgid "Buy Me A Tea (opens in a new tab)"
+msgstr "请作者喝杯茶（在新标签页打开）"
+
+msgid "CRM"
+msgstr "客户管理"
+
+msgid "Call"
+msgstr "电话"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Change password"
+msgstr "修改密码"
+
+msgid "Change password - Pipeline"
+msgstr "修改密码 - Pipeline"
+
+msgid "Channel"
+msgstr "沟通渠道"
+
+msgid "Check in"
+msgstr "售后回访"
+
+msgid "Check-in"
+msgstr "售后回访"
+
+msgid "Check-in done"
+msgstr "已完成售后回访"
+
+msgid "Check-in note"
+msgstr "回访备注"
+
+msgid "Choose a CSV file first."
+msgstr "请先选择 CSV 文件。"
+
+msgid ""
+"Choose a password of your own. A phrase of four or five random words is easy"
+" to remember and hard to guess."
+msgstr "请设置自己的密码。可以用四五个随机词组成一句易记、难猜的密码。"
+
+msgid "Clear"
+msgstr "清除"
+
+msgid "Click Connect, sign in here if asked, and allow access."
+msgstr "点击「连接」，按提示登录并允许访问。"
+
+msgid "Client ID"
+msgstr "客户端 ID"
+
+msgid "Client Secret"
+msgstr "客户端密钥"
+
+msgid "Comma-separated"
+msgstr "以逗号分隔"
+
+msgid ""
+"Comma-separated signal phrases, e.g. freelance designer, sick of "
+"spreadsheets, alternative to <competitor>"
+msgstr "以逗号分隔的线索短语，例如：自由设计师, 厌倦了电子表格, 竞品替代方案"
+
+msgid "Comma-separated, e.g. coach, warm lead"
+msgstr "以逗号分隔，例如：教练, 意向客户"
+
+msgid "Comment"
+msgstr "评论"
+
+msgid "Competitor Ads"
+msgstr "竞品广告"
+
+msgid "Competitor ads"
+msgstr "竞品广告"
+
+msgid ""
+"Competitor ads, keyword opportunities and pain themes, per business. A "
+"business appears here once research is saved for it."
+msgstr "按业务查看竞品广告、关键词机会和客户痛点。有调研记录的业务会显示在这里。"
+
+msgid "Confirm password"
+msgstr "确认密码"
+
+msgid ""
+"Connect this Pipeline to Claude (claude.ai, the Claude app on your phone, or"
+" Claude Desktop) so Claude can look up contacts, check follow-ups and add "
+"prospects for you to review, from anywhere."
+msgstr ""
+"连接此 Pipeline 到 Claude（claude.ai、手机应用或 Claude Desktop），即可随时让 Claude "
+"查询联系人、查看跟进事项，并添加潜在客户供你审核。"
+
+msgid "Connect to Claude"
+msgstr "连接 Claude"
+
+msgid "Connector URL"
+msgstr "连接器 URL"
+
+msgid "Contact created"
+msgstr "已创建联系人"
+
+msgid "Contacted"
+msgstr "已联系"
+
+msgid "Contacts"
+msgstr "联系人"
+
+msgid "Contacts - Pipeline"
+msgstr "联系人 - Pipeline"
+
+msgid "Converted"
+msgstr "已成交"
+
+msgid "Copied"
+msgstr "已复制"
+
+msgid "Copied!"
+msgstr "已复制！"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Create Client ID and Secret"
+msgstr "创建客户端 ID 和密钥"
+
+msgid "Create login"
+msgstr "创建账号"
+
+msgid "Create your Client ID and Secret"
+msgstr "创建客户端 ID 和密钥"
+
+msgid ""
+"Create your login. This is the only account Pipeline needs, and the details "
+"stay on this computer."
+msgstr "创建登录账号。Pipeline 只需要这一个账号，其信息会保存在这台电脑上。"
+
+msgid "Customer"
+msgstr "客户"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Dead / No interest"
+msgstr "已流失／无兴趣"
+
+msgid "Difficulty"
+msgstr "难度"
+
+msgid "Direct message"
+msgstr "私信"
+
+msgid "Direction"
+msgstr "方向"
+
+msgid "Disconnect Claude"
+msgstr "断开 Claude 连接"
+
+msgid "Documentation"
+msgstr "使用文档"
+
+msgid "Due"
+msgstr "到期日期"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Edit Contact"
+msgstr "编辑联系人"
+
+msgid "Email"
+msgstr "电子邮箱"
+
+msgid "Email (this is your username)"
+msgstr "电子邮箱（用作登录用户名）"
+
+msgid "Email List"
+msgstr "邮件订阅"
+
+msgid "Export CSV"
+msgstr "导出 CSV"
+
+msgid "Filter"
+msgstr "筛选"
+
+msgid "Follow-up"
+msgstr "跟进"
+
+#, python-format
+msgid "Follow-up %(stage)s"
+msgstr "第 %(stage)s 次跟进"
+
+msgid "Follow-up 1"
+msgstr "第 1 次跟进"
+
+msgid "Follow-up 1 done"
+msgstr "已完成第 1 次跟进"
+
+msgid "Follow-up 2"
+msgstr "第 2 次跟进"
+
+msgid "Follow-up 2 done"
+msgstr "已完成第 2 次跟进"
+
+msgid "Follow-up 3"
+msgstr "第 3 次跟进"
+
+msgid "Follow-up 3 done"
+msgstr "已完成第 3 次跟进"
+
+msgid "Follow-up date"
+msgstr "跟进日期"
+
+msgid "Follow-up stage updated"
+msgstr "已更新跟进阶段"
+
+msgid "Follow-up stages"
+msgstr "跟进阶段"
+
+msgid "Follow-ups"
+msgstr "跟进"
+
+msgid "Follow-ups - Pipeline"
+msgstr "待跟进 - Pipeline"
+
+msgid "Follow-ups Due"
+msgstr "待跟进事项"
+
+msgid "From"
+msgstr "开始日期"
+
+msgid "Full ad copy, if captured"
+msgstr "采集到的完整广告文案"
+
+msgid "Give it a name, paste the Connector URL and click Continue."
+msgstr "填写名称，粘贴连接器 URL，然后点击「继续」。"
+
+msgid "Handle"
+msgstr "账号"
+
+msgid "How many supporting quotes were found"
+msgstr "找到的相关引用数量"
+
+msgid "I reached out"
+msgstr "我主动联系"
+
+msgid "Import"
+msgstr "导入"
+
+msgid "Import CSV"
+msgstr "导入 CSV"
+
+msgid "Import Contacts"
+msgstr "导入联系人"
+
+msgid "Import Contacts - Pipeline"
+msgstr "导入联系人 - Pipeline"
+
+msgid "Imported"
+msgstr "已导入"
+
+#, python-format
+msgid "Imported %(created)s contact(s), skipped %(skipped)s."
+msgstr "已导入 %(created)s 位联系人，跳过 %(skipped)s 行。"
+
+msgid ""
+"In Claude, click Plugins in the left sidebar, then Add, then Add custom "
+"connector."
+msgstr "在 Claude 左侧边栏点击「插件」，然后点击「添加」和「添加自定义连接器」。"
+
+msgid "In conversation"
+msgstr "沟通中"
+
+msgid "Joined email list"
+msgstr "已订阅邮件"
+
+msgid "Keyword difficulty, 0-100"
+msgstr "关键词难度，范围 0–100"
+
+msgid "Keywords"
+msgstr "关键词"
+
+msgid "Kind"
+msgstr "类型"
+
+msgid "Leads by platform ("
+msgstr "各平台线索（"
+
+msgid "Leave Request headers empty and click Add, then sign in and approve."
+msgstr "将请求标头留空，点击「添加」，然后登录并授权。"
+
+msgid "Link to the ad or a screenshot"
+msgstr "广告或截图的链接"
+
+msgid "Link to their profile"
+msgstr "联系人的个人主页链接"
+
+msgid "Log Interaction"
+msgstr "记录互动"
+
+msgid "Log Interaction -"
+msgstr "记录互动 -"
+
+msgid "Log Interaction with"
+msgstr "为以下联系人记录互动："
+
+msgid "Log in"
+msgstr "登录"
+
+msgid "Log in - Pipeline"
+msgstr "登录 - Pipeline"
+
+msgid "Log out"
+msgstr "退出登录"
+
+msgid "MCP CONNECTOR"
+msgstr "MCP 连接器"
+
+msgid "Made a purchase"
+msgstr "已有购买"
+
+msgid "Manage the connection"
+msgstr "管理连接"
+
+msgid "Manual entry"
+msgstr "手动录入"
+
+msgid "Mark done"
+msgstr "标为完成"
+
+msgid "Market Research"
+msgstr "市场调研"
+
+msgid "Meeting"
+msgstr "会面"
+
+msgid "Messages Sent"
+msgstr "已发消息"
+
+msgid "My Contacts"
+msgstr "我的联系人"
+
+msgid "Name"
+msgstr "姓名"
+
+msgid "Name, handle, email, tag..."
+msgstr "姓名、账号、邮箱、标签…"
+
+msgid "New"
+msgstr "新线索"
+
+msgid "New Contacts"
+msgstr "新增联系人"
+
+msgid "Next check-in"
+msgstr "下次售后回访"
+
+msgid "Next follow-up"
+msgstr "下次跟进"
+
+msgid "Next step"
+msgstr "下一步"
+
+msgid "No competitor ads recorded yet."
+msgstr "暂无竞品广告。"
+
+msgid "No contacts found. Click \"Add Contact\" to get started."
+msgstr "找不到联系人。点击「添加联系人」开始。"
+
+msgid "No contacts in this range."
+msgstr "这段时间没有联系人。"
+
+msgid "No follow-ups or check-ins pending. Nice work."
+msgstr "暂无待跟进或待回访事项。"
+
+msgid "No keywords recorded yet."
+msgstr "暂无关键词。"
+
+msgid "No pain themes recorded yet."
+msgstr "暂无客户痛点。"
+
+msgid "No purchases in this range."
+msgstr "这段时间没有购买记录。"
+
+msgid "No purchases logged yet."
+msgstr "暂无购买记录。"
+
+msgid ""
+"No research saved yet. Ask Claude to save pain themes, competitor ads or "
+"keywords, and they will show up here by business."
+msgstr "暂无调研记录。让 Claude 保存客户痛点、竞品广告或关键词后，即可按业务在此查看。"
+
+msgid "No results found"
+msgstr "未找到结果"
+
+msgid "No template set for Follow-up"
+msgstr "尚未设置话术 · 跟进"
+
+msgid "None set"
+msgstr "未设置"
+
+msgid "Notes"
+msgstr "备注"
+
+msgid "Notes (optional)"
+msgstr "备注（可选）"
+
+msgid "Nothing logged yet. Click \"Log Interaction\" to record what you said."
+msgstr "暂无记录。点击「记录互动」记录沟通内容。"
+
+msgid "On email list"
+msgstr "已订阅邮件"
+
+msgid "Optional screenshot (e.g. of a comment or DM)"
+msgstr "可选截图，例如评论或私信"
+
+msgid ""
+"Order id from the system it was imported from, used to avoid importing the "
+"same order twice"
+msgstr "来源系统的订单编号，用于防止重复导入"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Overwritten automatically once you log a purchase"
+msgstr "记录购买后会自动更新"
+
+msgid "Pain Themes"
+msgstr "客户痛点"
+
+msgid "Pain themes"
+msgstr "客户痛点"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "Pipeline documentation (opens in a new tab)"
+msgstr "Pipeline 使用文档（在新标签页打开）"
+
+msgid "Pipeline. A small leads CRM."
+msgstr "Pipeline · 轻量级销售线索管理工具"
+
+msgid "Platform"
+msgstr "平台"
+
+msgid "Platform found on"
+msgstr "发现渠道"
+
+msgid "Post-sale check-in reminder (thank-you, how's it going, re-offer)"
+msgstr "售后回访提醒，例如致谢、了解近况或再次推荐"
+
+msgid "Post-sale nudge: thank-you, how's it going, re-offer"
+msgstr "售后回访，例如致谢、了解近况或再次推荐"
+
+msgid "Pre-sale"
+msgstr "售前跟进"
+
+msgid "Product"
+msgstr "产品"
+
+msgid "Profile URL"
+msgstr "个人主页 URL"
+
+msgid "Purchase logged"
+msgstr "已记录购买"
+
+msgid "Purchases"
+msgstr "购买记录"
+
+msgid "Reason (if Dead)"
+msgstr "结束跟进的原因"
+
+msgid "Recognized columns"
+msgstr "支持的列名"
+
+msgid "Redirect URI Claude uses:"
+msgstr "Claude 使用的重定向 URI："
+
+msgid "Referral"
+msgstr "转介绍"
+
+msgid "Replied"
+msgstr "已回复"
+
+msgid "Reports"
+msgstr "报表"
+
+msgid "Reports - Pipeline"
+msgstr "报表 - Pipeline"
+
+msgid "Representative quotes, with source links"
+msgstr "有代表性的引用及其来源链接"
+
+msgid "Required before you can save this contact as Dead / No interest."
+msgstr "将联系人标为「已流失／无兴趣」前，必须填写原因。"
+
+msgid "Research"
+msgstr "调研"
+
+msgid "Research - Pipeline"
+msgstr "调研 - Pipeline"
+
+msgid "Responses"
+msgstr "回复"
+
+msgid "Reusable message for this follow-up stage"
+msgstr "可重复使用的本阶段跟进话术"
+
+msgid "Revenue"
+msgstr "收入"
+
+msgid "Revenue (£)"
+msgstr "收入（£）"
+
+msgid "Revenue by month"
+msgstr "月度收入"
+
+msgid "Roll a new secret"
+msgstr "重新生成密钥"
+
+msgid "Sales"
+msgstr "成交"
+
+msgid "Save Interaction"
+msgstr "保存互动记录"
+
+msgid "Save Purchase"
+msgstr "保存购买记录"
+
+msgid "Say why before marking this contact Dead."
+msgstr "请填写结束跟进的原因。"
+
+msgid "Screenshot"
+msgstr "截图"
+
+msgid "Screenshot (optional)"
+msgstr "截图（可选）"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Set one →"
+msgstr "设置回访 →"
+
+msgid "Set up - Pipeline"
+msgstr "初始设置 - Pipeline"
+
+msgid "Short label for the theme"
+msgstr "痛点主题的简短名称"
+
+msgid "Shown once. Copy it now. If you lose it, roll a new one below."
+msgstr "此密钥仅显示一次，请立即复制。如果丢失，可以在下方重新生成。"
+
+msgid "Signed up for the email list"
+msgstr "此联系人已订阅邮件"
+
+msgid "Social handle / username"
+msgstr "社交账号／用户名"
+
+msgid "Some rows could not be imported: "
+msgstr "部分行无法导入："
+
+msgid "Source"
+msgstr "来源"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Status changed"
+msgstr "已更改状态"
+
+msgid "Suggested message — Follow-up"
+msgstr "建议话术 · 跟进"
+
+msgid "Synthesized summary of the theme"
+msgstr "对该痛点的归纳总结"
+
+msgid "Tags"
+msgstr "标签"
+
+msgid "Term"
+msgstr "关键词"
+
+msgid "That file doesn't look like a text CSV."
+msgstr "无法将该文件读取为 CSV 文本。"
+
+msgid "The messaging angle/positioning this ad uses"
+msgstr "这条广告的宣传角度或定位"
+
+msgid "The two passwords don't match."
+msgstr "两次输入的密码不一致。"
+
+msgid "Their @username on that platform"
+msgstr "联系人在该平台上的 @用户名"
+
+msgid "They reached out"
+msgstr "对方主动联系"
+
+msgid "This contact has bought something"
+msgstr "此联系人已有购买记录"
+
+msgid "Ticking a stage schedules the next follow-up 2 days out."
+msgstr "勾选一个阶段后，系统会将下次跟进安排在两天后。"
+
+msgid "Timeline"
+msgstr "时间线"
+
+msgid "To"
+msgstr "结束日期"
+
+msgid "Total amount this contact has paid"
+msgstr "此联系人已支付的总金额"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Update Contact"
+msgstr "更新联系人"
+
+msgid "Updated"
+msgstr "更新日期"
+
+msgid ""
+"Upload a CSV with a header row. Columns are matched by name (case-"
+"insensitive, spaces/underscores don't matter) — anything that doesn't match "
+"is ignored. A"
+msgstr "请上传带表头的 CSV 文件。列名匹配时忽略大小写、空格和下划线，无法匹配的列会被忽略。必须填写"
+
+msgid "Username"
+msgstr "用户名"
+
+msgid "View in Ad Library →"
+msgstr "在广告资料库中查看 →"
+
+msgid "View profile"
+msgstr "查看个人主页"
+
+msgid "View →"
+msgstr "查看 →"
+
+msgid "Volume/mo"
+msgstr "月搜索量"
+
+msgid "Welcome to Pipeline"
+msgstr "欢迎使用 Pipeline"
+
+msgid "What the next check-in is for"
+msgstr "下次售后回访的目的"
+
+msgid "What was said"
+msgstr "沟通内容"
+
+msgid "When to follow up next"
+msgstr "安排下一次跟进的日期"
+
+msgid "Where you found them"
+msgstr "发现联系人的渠道"
+
+msgid "Which of your businesses or projects this competitor overlaps with"
+msgstr "此竞品涉及的业务或项目"
+
+msgid "Which of your businesses or projects this contact relates to"
+msgstr "此联系人对应的业务或项目"
+
+msgid "Which of your businesses or projects this keyword research is for"
+msgstr "此关键词调研对应的业务或项目"
+
+msgid "Which of your businesses or projects this pain theme is relevant to"
+msgstr "此痛点涉及的业务或项目"
+
+msgid "Which of your businesses or projects this profile searches for"
+msgstr "此搜索配置对应的业务或项目"
+
+msgid "Which of your businesses or projects you spoke to them about."
+msgstr "你与此联系人沟通的是哪项业务或哪个项目。"
+
+msgid "Who currently ranks for this term"
+msgstr "当前在该关键词下排名靠前的网站"
+
+msgid "Who the ideal prospect is, in plain words"
+msgstr "用简单的话描述理想的潜在客户"
+
+msgid "Why this went dead (required when status is Dead)"
+msgstr "结束跟进的原因，标记为已流失时必填"
+
+msgid "Your password has been changed."
+msgstr "密码已修改。"
+
+msgid "Your username and password didn't match."
+msgstr "用户名或密码有误。"
+
+msgid "activities"
+msgstr "活动记录"
+
+msgid "activity"
+msgstr "活动记录"
+
+msgid "activity type"
+msgstr "活动类型"
+
+msgid "ad copy"
+msgstr "广告文案"
+
+msgid "amount"
+msgstr "金额"
+
+msgid "angle"
+msgstr "宣传角度"
+
+msgid "audience description"
+msgstr "目标客户描述"
+
+msgid "business"
+msgstr "业务"
+
+msgid "channel"
+msgstr "沟通渠道"
+
+msgid "coach, warm lead"
+msgstr "教练, 意向客户"
+
+msgid "column is required; rows without one are skipped."
+msgstr "列，缺少姓名的行会被跳过。"
+
+msgid "competitor ad"
+msgstr "竞品广告"
+
+msgid "competitor ads"
+msgstr "竞品广告"
+
+msgid "competitor name"
+msgstr "竞品名称"
+
+msgid "contact"
+msgstr "联系人"
+
+msgid "contacts"
+msgstr "联系人"
+
+msgid "content"
+msgstr "内容"
+
+msgid "created at"
+msgstr "创建时间"
+
+msgid "date"
+msgstr "日期"
+
+msgid "date pulled"
+msgstr "采集日期"
+
+msgid "dead reason"
+msgstr "结束跟进的原因"
+
+msgid "description"
+msgstr "描述"
+
+msgid "difficulty score"
+msgstr "难度评分"
+
+msgid "direction"
+msgstr "方向"
+
+msgid "e.g. 'Reddit: 5, Trustpilot: 3, G2: 2'"
+msgstr "例如：Reddit 5 条，Trustpilot 3 条，G2 2 条"
+
+msgid "e.g. ask how onboarding went"
+msgstr "例如询问上手是否顺利"
+
+msgid "e.g. went with a competitor, budget, ghosted"
+msgstr "例如选择了竞品、预算不足或失去联系"
+
+msgid "email"
+msgstr "电子邮箱"
+
+msgid "example quotes"
+msgstr "引用示例"
+
+msgid "external order id"
+msgstr "外部订单编号"
+
+msgid "follow up date"
+msgstr "跟进日期"
+
+msgid "follow up template"
+msgstr "跟进话术模板"
+
+msgid "follow up templates"
+msgstr "跟进话术模板"
+
+msgid "free signups"
+msgstr "免费订阅"
+
+msgid "headline"
+msgstr "标题"
+
+msgid "image"
+msgstr "截图"
+
+msgid "interaction"
+msgstr "互动记录"
+
+msgid "interactions"
+msgstr "互动记录"
+
+msgid "keyword"
+msgstr "关键词"
+
+msgid "keywords"
+msgstr "关键词"
+
+msgid "link"
+msgstr "链接"
+
+msgid "made purchase"
+msgstr "已有购买"
+
+msgid "message"
+msgstr "沟通内容"
+
+msgid "name"
+msgstr "姓名"
+
+msgid "name is required"
+msgstr "姓名为必填项"
+
+msgid "next touch date"
+msgstr "下次回访日期"
+
+msgid "next touch note"
+msgstr "回访备注"
+
+msgid "notes"
+msgstr "备注"
+
+msgid "pain theme"
+msgstr "客户痛点"
+
+msgid "pain themes"
+msgstr "客户痛点"
+
+msgid "platform"
+msgstr "平台"
+
+msgid "product"
+msgstr "产品"
+
+msgid "profile url"
+msgstr "个人主页 URL"
+
+msgid "purchase"
+msgstr "购买记录"
+
+msgid "purchases"
+msgstr "购买记录"
+
+msgid "quote count"
+msgstr "引用数量"
+
+msgid "revenue"
+msgstr "收入"
+
+msgid "search profile"
+msgstr "线索搜索配置"
+
+msgid "search profiles"
+msgstr "线索搜索配置"
+
+msgid "search volume"
+msgstr "搜索量"
+
+msgid "social handle"
+msgstr "社交账号"
+
+msgid "source"
+msgstr "来源"
+
+msgid "source breakdown"
+msgstr "来源明细"
+
+msgid "stage"
+msgstr "跟进阶段"
+
+msgid "status"
+msgstr "状态"
+
+msgid "tags"
+msgstr "标签"
+
+msgid "term"
+msgstr "关键词"
+
+msgid "theme"
+msgstr "痛点主题"
+
+msgid "top ranking domain"
+msgstr "领先域名"
+
+msgid "updated at"
+msgstr "更新时间"
+
+msgid "website"
+msgstr "网站"
+
+msgid "— Market Research"
+msgstr "— 市场调研"
+
+msgid "› Connect to Claude"
+msgstr "› 连接 Claude"
+
+msgid "💰 Purchase:"
+msgstr "💰 购买："

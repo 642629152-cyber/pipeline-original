@@ -4,7 +4,7 @@
 {% block breadcrumbs %}
 <div class="breadcrumbs">
   <a href="{% url 'admin:index' %}">{% trans 'Home' %}</a>
-  &rsaquo; Connect to Claude
+  {% translate "› Connect to Claude" %}
 </div>
 {% endblock %}
 
@@ -30,52 +30,52 @@
 <div class="cc-wrap">
   {% if message %}<div class="cc-card"><strong>{{ message }}</strong></div>{% endif %}
 
-  <p class="cc-intro">Connect this Pipeline to Claude (claude.ai, the Claude app on your phone, or Claude Desktop) so Claude can look up contacts, check follow-ups and add prospects for you to review, from anywhere.</p>
+  <p class="cc-intro">{% translate "Connect this Pipeline to Claude (claude.ai, the Claude app on your phone, or Claude Desktop) so Claude can look up contacts, check follow-ups and add prospects for you to review, from anywhere." %}</p>
 
   <div class="cc-card">
-    <h2>1. Connector details</h2>
+    <h2>{% translate "1. Connector details" %}</h2>
     <div class="cc-field">
-      <div class="cc-label">Connector URL</div>
-      <div class="cc-value"><code id="cc-url">{{ mcp_url }}</code><button type="button" class="cc-copy" data-copy="cc-url">Copy</button></div>
+      <div class="cc-label">{% translate "Connector URL" %}</div>
+      <div class="cc-value"><code id="cc-url">{{ mcp_url }}</code><button type="button" class="cc-copy" data-copy="cc-url">{% translate "Copy" %}</button></div>
     </div>
     {% if client_id %}
     <div class="cc-field">
-      <div class="cc-label">Client ID</div>
-      <div class="cc-value"><code id="cc-id">{{ client_id }}</code><button type="button" class="cc-copy" data-copy="cc-id">Copy</button></div>
+      <div class="cc-label">{% translate "Client ID" %}</div>
+      <div class="cc-value"><code id="cc-id">{{ client_id }}</code><button type="button" class="cc-copy" data-copy="cc-id">{% translate "Copy" %}</button></div>
     </div>
     {% endif %}
   </div>
 
   {% if new_secret %}
   <div class="cc-secret">
-    <h2>Client Secret</h2>
-    <div class="cc-value"><code id="cc-secret">{{ new_secret }}</code><button type="button" class="cc-copy" data-copy="cc-secret">Copy</button></div>
-    <div class="cc-warn">Shown once. Copy it now. If you lose it, roll a new one below.</div>
+    <h2>{% translate "Client Secret" %}</h2>
+    <div class="cc-value"><code id="cc-secret">{{ new_secret }}</code><button type="button" class="cc-copy" data-copy="cc-secret">{% translate "Copy" %}</button></div>
+    <div class="cc-warn">{% translate "Shown once. Copy it now. If you lose it, roll a new one below." %}</div>
   </div>
   {% endif %}
 
   <div class="cc-card">
-    <h2>{% if client_id %}Manage the connection{% else %}Create your Client ID and Secret{% endif %}</h2>
+    <h2>{% if client_id %}{% translate "Manage the connection" %}{% else %}{% translate "Create your Client ID and Secret" %}{% endif %}</h2>
     <form method="post">{% csrf_token %}
       {% if client_id %}
-        <button class="cc-btn secondary" name="action" value="reset" type="submit">Roll a new secret</button>
-        <button class="cc-btn secondary" name="action" value="disconnect" type="submit">Disconnect Claude</button>
+        <button class="cc-btn secondary" name="action" value="reset" type="submit">{% translate "Roll a new secret" %}</button>
+        <button class="cc-btn secondary" name="action" value="disconnect" type="submit">{% translate "Disconnect Claude" %}</button>
       {% else %}
-        <button class="cc-btn" name="action" value="generate" type="submit">Create Client ID and Secret</button>
+        <button class="cc-btn" name="action" value="generate" type="submit">{% translate "Create Client ID and Secret" %}</button>
       {% endif %}
     </form>
   </div>
 
   <div class="cc-card">
-    <h2>2. Add it in Claude</h2>
+    <h2>{% translate "2. Add it in Claude" %}</h2>
     <ol class="cc-steps">
-      <li>In Claude, click Plugins in the left sidebar, then Add, then Add custom connector.</li>
-      <li>Give it a name, paste the Connector URL and click Continue.</li>
-      <li>Authentication: Sign in now. OAuth client: Use your own OAuth client, then type in the Client ID and Client Secret.</li>
-      <li>Leave Request headers empty and click Add, then sign in and approve.</li>
-      <li>Click Connect, sign in here if asked, and allow access.</li>
+      <li>{% translate "In Claude, click Plugins in the left sidebar, then Add, then Add custom connector." %}</li>
+      <li>{% translate "Give it a name, paste the Connector URL and click Continue." %}</li>
+      <li>{% translate "Authentication: Sign in now. OAuth client: Use your own OAuth client, then type in the Client ID and Client Secret." %}</li>
+      <li>{% translate "Leave Request headers empty and click Add, then sign in and approve." %}</li>
+      <li>{% translate "Click Connect, sign in here if asked, and allow access." %}</li>
     </ol>
-    <p style="margin-top:10px;font-size:12px;color:#888">Redirect URI Claude uses: <code>{{ redirect_uri }}</code></p>
+    <p style="margin-top:10px;font-size:12px;color:#888">{% translate "Redirect URI Claude uses:" %} <code>{{ redirect_uri }}</code></p>
   </div>
 </div>
 
@@ -83,7 +83,7 @@
   document.querySelectorAll('.cc-copy').forEach(function (b) {
     b.addEventListener('click', function () {
       var el = document.getElementById(b.dataset.copy);
-      if (navigator.clipboard) { navigator.clipboard.writeText(el.textContent.trim()); b.textContent = 'Copied'; }
+      if (navigator.clipboard) { navigator.clipboard.writeText(el.textContent.trim()); b.textContent = '{% filter escapejs %}{% translate "Copied" %}{% endfilter %}'; }
     });
   });
 </script>
