@@ -1,6 +1,7 @@
 # crm/models.py
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 
 class Contact(models.Model):
@@ -13,18 +14,18 @@ class Contact(models.Model):
         ("youtube", "YouTube"),
         ("threads", "Threads"),
         ("reddit", "Reddit"),
-        ("email", "Email"),
-        ("referral", "Referral"),
-        ("other", "Other"),
+        ("email", _("Email")),
+        ("referral", _("Referral")),
+        ("other", _("Other")),
     ]
 
     STATUS_CHOICES = [
-        ("new", "New"),
-        ("contacted", "Contacted"),
-        ("replied", "Replied"),
-        ("in_conversation", "In conversation"),
-        ("converted", "Converted"),
-        ("dead", "Dead / No interest"),
+        ("new", _("New")),
+        ("contacted", _("Contacted")),
+        ("replied", _("Replied")),
+        ("in_conversation", _("In conversation")),
+        ("converted", _("Converted")),
+        ("dead", _("Dead / No interest")),
     ]
 
     name = models.CharField(max_length=150)
@@ -124,7 +125,7 @@ class Contact(models.Model):
 
 
 class FollowUpTemplate(models.Model):
-    STAGE_CHOICES = [(1, "Follow-up 1"), (2, "Follow-up 2"), (3, "Follow-up 3")]
+    STAGE_CHOICES = [(1, _("Follow-up 1")), (2, _("Follow-up 2")), (3, _("Follow-up 3"))]
 
     stage = models.PositiveSmallIntegerField(choices=STAGE_CHOICES, unique=True)
     message = models.TextField(help_text="Reusable message for this follow-up stage")
@@ -138,17 +139,17 @@ class FollowUpTemplate(models.Model):
 
 class Interaction(models.Model):
     CHANNEL_CHOICES = [
-        ("dm", "Direct message"),
-        ("comment", "Comment"),
-        ("email", "Email"),
-        ("call", "Call"),
-        ("meeting", "Meeting"),
-        ("other", "Other"),
+        ("dm", _("Direct message")),
+        ("comment", _("Comment")),
+        ("email", _("Email")),
+        ("call", _("Call")),
+        ("meeting", _("Meeting")),
+        ("other", _("Other")),
     ]
 
     DIRECTION_CHOICES = [
-        ("outbound", "I reached out"),
-        ("inbound", "They reached out"),
+        ("outbound", _("I reached out")),
+        ("inbound", _("They reached out")),
     ]
 
     contact = models.ForeignKey(
@@ -187,8 +188,8 @@ def _recalc_contact_totals(contact):
 
 class Purchase(models.Model):
     SOURCE_CHOICES = [
-        ("manual", "Manual entry"),
-        ("import", "Imported"),
+        ("manual", _("Manual entry")),
+        ("import", _("Imported")),
     ]
 
     contact = models.ForeignKey(
@@ -237,11 +238,11 @@ class Activity(models.Model):
     """
 
     TYPE_CHOICES = [
-        ("contact_created", "Contact created"),
-        ("status_changed", "Status changed"),
-        ("stage_completed", "Follow-up stage updated"),
-        ("check_in_done", "Check-in done"),
-        ("purchase_logged", "Purchase logged"),
+        ("contact_created", _("Contact created")),
+        ("status_changed", _("Status changed")),
+        ("stage_completed", _("Follow-up stage updated")),
+        ("check_in_done", _("Check-in done")),
+        ("purchase_logged", _("Purchase logged")),
     ]
 
     contact = models.ForeignKey(

@@ -1,6 +1,7 @@
 <!-- research/templates/research/business_detail.html -->
 {% extends 'base.html' %}
-{% block title %}{{ business_label }} Research - Pipeline{% endblock %}
+{% load i18n %}
+{% block title %}{{ business_label }} {% translate "Research - Pipeline" %}{% endblock %}
 
 {% block content %}
 <div class="container mx-auto px-4 py-8">
@@ -9,15 +10,15 @@
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
                 <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
             </svg>
-            Back to research
+            {% translate "Back to research" %}
         </a>
     </div>
 
-    <h1 class="text-3xl font-bold text-gray-800 mb-8">{{ business_label }} — Market Research</h1>
+    <h1 class="text-3xl font-bold text-gray-800 mb-8">{{ business_label }} {% translate "— Market Research" %}</h1>
 
     <!-- Pain themes -->
     <section class="mb-10">
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">Pain Themes</h2>
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">{% translate "Pain Themes" %}</h2>
         {% if pain_themes %}
         <div class="space-y-4">
             {% for theme in pain_themes %}
@@ -25,7 +26,7 @@
                 <div class="flex justify-between items-start mb-2">
                     <h3 class="text-lg font-semibold text-gray-800">{{ theme.theme }}</h3>
                     <span class="shrink-0 ml-3 px-3 py-1 text-xs rounded-full bg-indigo-100 text-indigo-800 whitespace-nowrap">
-                        {{ theme.quote_count }} quote{{ theme.quote_count|pluralize }}{% if theme.source_breakdown %} · {{ theme.source_breakdown }}{% endif %}
+                        {% blocktranslate count count=theme.quote_count %}{{ count }} quote{% plural %}{{ count }} quotes{% endblocktranslate %}{% if theme.source_breakdown %} · {{ theme.source_breakdown }}{% endif %}
                     </span>
                 </div>
                 {% if theme.description %}
@@ -36,18 +37,18 @@
                     {{ theme.example_quotes|urlize|linebreaksbr }}
                 </div>
                 {% endif %}
-                <p class="text-xs text-gray-400 mt-2">Updated {{ theme.updated_at|date:"M d, Y" }}</p>
+                <p class="text-xs text-gray-400 mt-2">{% translate "Updated" %} {{ theme.updated_at|date:"M d, Y" }}</p>
             </div>
             {% endfor %}
         </div>
         {% else %}
-        <div class="bg-white shadow-md rounded-lg p-6 text-center text-gray-500">No pain themes recorded yet.</div>
+        <div class="bg-white shadow-md rounded-lg p-6 text-center text-gray-500">{% translate "No pain themes recorded yet." %}</div>
         {% endif %}
     </section>
 
     <!-- Competitor ads -->
     <section class="mb-10">
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">Competitor Ads</h2>
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">{% translate "Competitor Ads" %}</h2>
         {% if ads_by_competitor %}
         <div class="space-y-6">
             {% for competitor, ads in ads_by_competitor.items %}
@@ -59,7 +60,7 @@
                     {% for ad in ads %}
                     <div class="p-5">
                         <div class="flex justify-between items-start mb-1">
-                            <h4 class="font-medium text-gray-800">{{ ad.headline|default:"(no headline)" }}</h4>
+                            <h4 class="font-medium text-gray-800">{% translate "(no headline)" as no_headline %}{{ ad.headline|default:no_headline }}</h4>
                             <div class="shrink-0 ml-3 flex items-center gap-2">
                                 <span class="px-2 py-0.5 text-xs rounded-full bg-blue-100 text-blue-800">{{ ad.get_platform_display }}</span>
                                 <span class="text-xs text-gray-400">{{ ad.date_pulled|date:"M d, Y" }}</span>
@@ -73,7 +74,7 @@
                         <p class="text-gray-500 text-sm whitespace-pre-line mb-2">{{ ad.notes }}</p>
                         {% endif %}
                         {% if ad.link %}
-                        <a href="{{ ad.link }}" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 hover:text-indigo-800">View in Ad Library →</a>
+                        <a href="{{ ad.link }}" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 hover:text-indigo-800">{% translate "View in Ad Library →" %}</a>
                         {% endif %}
                     </div>
                     {% endfor %}
@@ -82,23 +83,23 @@
             {% endfor %}
         </div>
         {% else %}
-        <div class="bg-white shadow-md rounded-lg p-6 text-center text-gray-500">No competitor ads recorded yet.</div>
+        <div class="bg-white shadow-md rounded-lg p-6 text-center text-gray-500">{% translate "No competitor ads recorded yet." %}</div>
         {% endif %}
     </section>
 
     <!-- Keywords -->
     <section>
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">Keywords</h2>
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">{% translate "Keywords" %}</h2>
         {% if keywords %}
         <div class="bg-white shadow-md rounded-lg overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Term</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Volume/mo</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Difficulty</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Notes</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% translate "Term" %}</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% translate "Volume/mo" %}</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% translate "Difficulty" %}</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% translate "Notes" %}</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
@@ -126,7 +127,7 @@
             </div>
         </div>
         {% else %}
-        <div class="bg-white shadow-md rounded-lg p-6 text-center text-gray-500">No keywords recorded yet.</div>
+        <div class="bg-white shadow-md rounded-lg p-6 text-center text-gray-500">{% translate "No keywords recorded yet." %}</div>
         {% endif %}
     </section>
 </div>

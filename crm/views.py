@@ -23,6 +23,8 @@ from django.views.generic import (
 )
 from rest_framework import viewsets
 
+from django.utils.translation import gettext as _, override
+
 from .models import Activity, Contact, FollowUpTemplate, Interaction, Purchase, log_activity
 from .serializers import (
     ActivitySerializer,
@@ -36,7 +38,8 @@ FOLLOW_UP_GAP_DAYS = 2
 
 
 def _status_label(value):
-    return dict(Contact.STATUS_CHOICES).get(value, value)
+    with override("en-gb"):
+        return str(dict(Contact.STATUS_CHOICES).get(value, value))
 
 
 def _safe_next_url(request, fallback):
@@ -53,7 +56,7 @@ def _safe_next_url(request, fallback):
 def _require_dead_reason(form):
     """Dead is a decision, not a shrug — make the reason part of the record."""
     if form.cleaned_data.get("status") == "dead" and not form.cleaned_data.get("dead_reason"):
-        form.add_error("dead_reason", "Say why before marking this contact Dead.")
+        form.add_error("dead_reason", _("Say why before marking this contact Dead."))
         return False
     return True
 
@@ -259,7 +262,7 @@ class FollowUpListView(LoginRequiredMixin, ListView):
                 "contact": c,
                 "due_date": c.follow_up_date,
                 "kind": "follow_up",
-                "label": f"Follow-up {c.current_stage}" if c.current_stage else "Follow-up",
+                "label": _("Follow-up %(stage)s") % {"stage": c.current_stage} if c.current_stage else _("Follow-up"),
             })
         # Post-sale: a check-in nudge, no fixed stages
         check_ins = Contact.objects.filter(next_touch_date__isnull=False)
@@ -268,7 +271,7 @@ class FollowUpListView(LoginRequiredMixin, ListView):
                 "contact": c,
                 "due_date": c.next_touch_date,
                 "kind": "check_in",
-                "label": c.next_touch_note or "Check in",
+                "label": c.next_touch_note or _("Check in"),
             })
         rows.sort(key=lambda r: r["due_date"])
         return rows
@@ -421,7 +424,10 @@ def _match_choice(field_name, value):
     """Let a CSV say "In conversation" or "LinkedIn" as well as the stored key."""
     low = value.strip().lower()
     for key, label in Contact._meta.get_field(field_name).choices:
-        if low in (str(key).lower(), str(label).lower()):
+        localized_label = str(label).lower()
+        with override("en-gb"):
+            english_label = str(label).lower()
+        if low in (str(key).lower(), english_label, localized_label):
             return key
     return value
 
@@ -441,13 +447,13 @@ class ContactImportView(LoginRequiredMixin, View):
     def post(self, request, *args, **kwargs):
         csv_file = request.FILES.get("csv_file")
         if not csv_file:
-            messages.error(request, "Choose a CSV file first.")
+            messages.error(request, _("Choose a CSV file first."))
             return redirect("crm:contact_import")
 
         try:
             decoded = csv_file.read().decode("utf-8-sig")
         except UnicodeDecodeError:
-            messages.error(request, "That file doesn't look like a text CSV.")
+            messages.error(request, _("That file doesn't look like a text CSV."))
             return redirect("crm:contact_import")
 
         reader = csv.DictReader(io.StringIO(decoded))
@@ -486,7 +492,7 @@ class ContactImportView(LoginRequiredMixin, View):
 
             if not data.get("name"):
                 skipped += 1
-                note_problem(row_num, "", "name is required")
+                note_problem(row_num, "", _("name is required"))
                 continue
 
             for choice_field in ("status", "platform"):
@@ -510,11 +516,11 @@ class ContactImportView(LoginRequiredMixin, View):
             log_activity(contact, "contact_created", "Imported from CSV")
             created += 1
 
-        messages.success(request, f"Imported {created} contact(s), skipped {skipped}.")
+        messages.success(request, _("Imported %(created)s contact(s), skipped %(skipped)s.") % {"created": created, "skipped": skipped})
         if problems:
             messages.error(
                 request,
-                "Some rows could not be imported: " + " | ".join(problems),
+                _("Some rows could not be imported: ") + " | ".join(problems),
             )
         return redirect("crm:contact_list")
 
@@ -610,7 +616,7 @@ class ReportsView(LoginRequiredMixin, TemplateView):
         for row in platform_counts:
             pct = (row["count"] / total_leads * 100) if total_leads else 0
             segments.append({
-                "label": dict(Contact.PLATFORM_CHOICES).get(row["platform"], "Unknown"),
+                "label": dict(Contact.PLATFORM_CHOICES).get(row["platform"], _("Unknown")),
                 "count": row["count"],
                 "pct": round(pct, 1),
                 "color": PLATFORM_COLORS.get(row["platform"], "#9ca3af"),

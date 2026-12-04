@@ -3,12 +3,14 @@ from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.contrib.auth.decorators import login_required
 from django.urls import include, path, re_path
+from django.views.i18n import set_language
 from django.views.static import serve
 
 from crm import oauth as pipeline_oauth
 from crm.accounts import FirstUserSetupView, PipelineLoginView, PipelinePasswordChangeView
 
 urlpatterns = [
+    path("language/", set_language, name="set_language"),
     # Claude connector (self-hosted). Must sit above admin/ so it is not swallowed by it.
     path("admin/connect-claude/", pipeline_oauth.connect_claude, name="admin_connect_claude"),
     path(

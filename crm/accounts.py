@@ -17,6 +17,7 @@ from django.urls import reverse_lazy
 from django.core.exceptions import ValidationError
 from django.shortcuts import redirect
 from django.views.generic import FormView
+from django.utils.translation import gettext_lazy as _
 
 
 # Waitress serves requests on several threads in one process; without this two
@@ -25,15 +26,15 @@ _setup_lock = threading.Lock()
 
 
 class FirstUserForm(forms.Form):
-    email = forms.EmailField(label="Email (this is your username)")
-    password1 = forms.CharField(label="Password", widget=forms.PasswordInput)
-    password2 = forms.CharField(label="Confirm password", widget=forms.PasswordInput)
+    email = forms.EmailField(label=_("Email (this is your username)"))
+    password1 = forms.CharField(label=_("Password"), widget=forms.PasswordInput)
+    password2 = forms.CharField(label=_("Confirm password"), widget=forms.PasswordInput)
 
     def clean(self):
         cleaned = super().clean()
         p1, p2 = cleaned.get("password1"), cleaned.get("password2")
         if p1 and p2 and p1 != p2:
-            self.add_error("password2", "The two passwords don't match.")
+            self.add_error("password2", _("The two passwords don't match."))
         elif p1:
             try:
                 validate_password(p1)
@@ -79,7 +80,7 @@ class FirstUserSetupView(FormView):
 class PipelinePasswordChangeView(SuccessMessageMixin, PasswordChangeView):
     template_name = "registration/password_change.html"
     success_url = reverse_lazy("crm:contact_list")
-    success_message = "Your password has been changed."
+    success_message = _("Your password has been changed.")
 
     def form_valid(self, form):
         response = super().form_valid(form)
