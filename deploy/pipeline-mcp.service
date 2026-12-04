@@ -1,0 +1,17 @@
+[Unit]
+Description=Pipeline MCP sidecar (Claude connector)
+After=network.target
+
+[Service]
+User=corrison
+Group=django-devs
+WorkingDirectory=/home/pipeline
+Environment=DJANGO_SETTINGS_MODULE=config.settings
+Environment=MCP_OAUTH_ISSUER=https://pipeline.djangify.com
+Environment=MCP_RESOURCE_URL=https://pipeline.djangify.com/mcp
+ExecStart=/home/pipeline/venv/bin/uvicorn mcp_server.app:app --host 127.0.0.1 --port 8958
+UMask=0007
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

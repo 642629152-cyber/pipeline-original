@@ -1,0 +1,20 @@
+[Unit]
+Description=Pipeline leads CRM (Django + Gunicorn, self-hosted)
+After=network.target
+
+[Service]
+User=corrison
+Group=django-devs
+WorkingDirectory=/home/pipeline
+Environment="PATH=/home/pipeline/venv/bin"
+Environment="DJANGO_SETTINGS_MODULE=config.settings"
+ExecStart=/home/pipeline/venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8016 --workers 2 --timeout 120
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=5
+PrivateTmp=true
+UMask=0007
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
